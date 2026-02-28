@@ -241,7 +241,7 @@ def ellipse_cluster(densities, centers, nearest, min_dists):
     for idx in order:
         if labels[idx] == -1 and nearest[idx] != -1:
             labels[idx] = labels[nearest[idx]]
-    # 处理未分配点 
+    # 处理未分配点 # 防止用户“漏选”报错，实际上手动选择中心是不会出现独立的噪声簇
     unassigned = labels == -1 
     if np.any(unassigned):       
         labels[unassigned] = len(centers)
@@ -268,8 +268,8 @@ def align_labels(true_labels, pred_labels):
 # 主函数 
 if __name__ == "__main__":
     # 请修改为您本地的路径
-    feature_file = 'C:\\Users\\庄\\Desktop\\new real datasets\\htru2.txt' 
-    label_file = 'C:\\Users\\庄\\Desktop\\new real datasets label\\htru2_label.txt' 
+    feature_file = 'F:\\information scenices\\GE-DPC\\real_dataset_and_label\\real_datasets\\htru2.txt' 
+    label_file = 'F:\\information scenices\\GE-DPC\\real_dataset_and_label\\real_datasets_label\\htru2_label.txt' 
     data = np.loadtxt(feature_file)
     true_labels = np.loadtxt(label_file, dtype=int)
     num = np.ceil(np.sqrt(data.shape[0]))
@@ -292,7 +292,7 @@ if __name__ == "__main__":
             break  
     print(f"安全分割后总椭球个数: {len(ellipsoid_list)}")
     # 使用基于离群值检测的分割方法 (注意传入了data)
-    ellipsoid_list = recursive_split_outlier_detection(ellipsoid_list, data, t=1.7)
+    ellipsoid_list = recursive_split_outlier_detection(ellipsoid_list, data, t=2.0)
     print(f"离群值检测分割后总椭球个数: {len(ellipsoid_list)}")
     print(f"一共生成了 {len(ellipsoid_list)} 个椭球")
     t_gen_end = time.time()

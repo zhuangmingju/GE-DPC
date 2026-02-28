@@ -325,10 +325,11 @@ def ellipse_cluster(densities, centers, nearest, min_dists):
     for idx in order:
         if labels[idx] == -1 and nearest[idx] != -1:
             labels[idx] = labels[nearest[idx]]
-    # 处理未分配点 
+    # 处理未分配点 # 防止用户“漏选”报错，实际上手动选择中心是不会出现独立的噪声簇
     unassigned = labels == -1 
     if np.any(unassigned):       
-        # 简单处理：作为单独的噪声簇或分配给最近的中心（此处简单处理）
+        # 防止用户“漏选”报错，实际上手动选择中心是不会出现独立的噪声簇
+    
         labels[unassigned] = len(centers)
     return labels 
 # 可视化最终椭球结果 
@@ -368,7 +369,7 @@ if __name__ == "__main__":
                   }
     np.set_printoptions(threshold=1e16)
     # 请修改为您本地的路径
-    data = np.loadtxt('C:\\Users\\庄\\Desktop\\GE-DPC_all\\datasets\\s_datasets\\Dataset6.txt')    
+    data = np.loadtxt('F:\information scenices\GE-DPC\synthetic_datasets\\Dataset1.txt')
     # 初始绘图 (排除时间)
     print("绘制初始数据分布...")
     draw_point(data)
